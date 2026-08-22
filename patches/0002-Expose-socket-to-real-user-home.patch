@@ -1,4 +1,4 @@
-From 0f17d82cd4ddfe8c06722e3fb3ac3a35d9980c9b Mon Sep 17 00:00:00 2001
+From 77311658c1a0e842539a2efe788dcbac59a81e03 Mon Sep 17 00:00:00 2001
 From: Haowen Liu <liu.haowen.andy@gmail.com>
 Date: Sat, 18 Jul 2026 12:01:39 -0400
 Subject: [PATCH 2/3] Expose socket to real user home
@@ -8,10 +8,10 @@ Subject: [PATCH 2/3] Expose socket to real user home
  1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/src/MEGASync/MegaApplication.cpp b/src/MEGASync/MegaApplication.cpp
-index 774b8ca0b..633a1b314 100644
+index 4ee73a42c..6f5d13ce3 100644
 --- a/src/MEGASync/MegaApplication.cpp
 +++ b/src/MEGASync/MegaApplication.cpp
-@@ -109,10 +109,23 @@ static const QString KEEP_LOGS_ON_LOGOUT_FILE_NAME = QString::fromLatin1("megasy
+@@ -108,10 +108,23 @@ static const QString KEEP_LOGS_ON_LOGOUT_FILE_NAME = QString::fromLatin1("megasy
  void MegaApplication::loadDataPath()
  {
  #ifdef Q_OS_LINUX
