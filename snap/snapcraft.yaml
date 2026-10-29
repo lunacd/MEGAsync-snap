@@ -1,7 +1,7 @@
 name: lunacd-megasync
 title: MEGA Desktop App
 base: core22 # On core22 for qt5 support.
-version: '6.5.1.0'
+version: '6.7.0.3'
 license: Proprietary
 icon: gui/mega.png
 summary: Easy automated syncing between your computers and your MEGA Cloud Drive
@@ -56,13 +56,16 @@ parts:
     cmake-generator: Ninja
     cmake-parameters:
       - "-DCMAKE_BUILD_TYPE=Release"
-      - "-DCMAKE_INSTALL_LIBDIR=/usr/lib/$CRAFT_ARCH_TRIPLET_BUILD_FOR"
       - "--install-prefix /usr"
     build-packages:
       - libpsl-dev
     stage-packages:
       - libpsl5
-    
+    prime:
+      - -usr/include
+      - -usr/lib/*/cmake/*
+      - -usr/lib/*/pkgconfig/*
+
   megasync:
     after:
       - libcurl
@@ -86,6 +89,7 @@ parts:
       git am "${CRAFT_PROJECT_DIR}/patches/0001-Avoid-native-file-chooser.patch"
       git am "${CRAFT_PROJECT_DIR}/patches/0002-Expose-socket-to-real-user-home.patch"
       git am "${CRAFT_PROJECT_DIR}/patches/0003-Use-real-home-in-snap.patch"
+      cd src/MEGASync/mega && git am "${CRAFT_PROJECT_DIR}/patches/sdk/0001-Use-config.cmake-for-non-vcpkg-curl.patch"
 
     override-build: |
       craftctl default
