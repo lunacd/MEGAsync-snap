@@ -1,4 +1,4 @@
-From 66cb2270c8298c98a9f69c00d5a818454f4f7ce9 Mon Sep 17 00:00:00 2001
+From 7a5961af1a8748e7edc78904cff1fb2d2367ce05 Mon Sep 17 00:00:00 2001
 From: Haowen Liu <liu.haowen.andy@gmail.com>
 Date: Sat, 18 Jul 2026 16:01:17 -0400
 Subject: [PATCH 3/3] Use real home in snap

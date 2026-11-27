@@ -1,7 +1,7 @@
 name: lunacd-megasync
 title: MEGA Desktop App
 base: core22 # On core22 for qt5 support.
-version: '6.7.0.3'
+version: '6.7.1.0'
 license: Proprietary
 icon: gui/mega.png
 summary: Easy automated syncing between your computers and your MEGA Cloud Drive
