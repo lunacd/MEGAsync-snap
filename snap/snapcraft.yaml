@@ -51,7 +51,7 @@ parts:
     plugin: cmake
     source: https://github.com/curl/curl.git
     source-type: git
-    source-tag: curl-8_21_0
+    source-tag: curl-8_23_0
     source-depth: 1
     cmake-generator: Ninja
     cmake-parameters:
