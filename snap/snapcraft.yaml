@@ -179,6 +179,7 @@ apps:
     plugs:
       - home
       - mega-store
+      - mount-observe
     desktop: usr/share/applications/megasync.desktop
 
 lint:
