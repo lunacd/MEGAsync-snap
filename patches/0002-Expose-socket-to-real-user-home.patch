@@ -1,4 +1,4 @@
-From 0ab294f9fae7af97b246246738637b2ff08fd503 Mon Sep 17 00:00:00 2001
+From a5298eb02a45f6d8e3dac52042c8551a1bfb71fe Mon Sep 17 00:00:00 2001
 From: Haowen Liu <liu.haowen.andy@gmail.com>
 Date: Sat, 18 Jul 2026 12:01:39 -0400
 Subject: [PATCH 2/3] Expose socket to real user home
@@ -8,10 +8,10 @@ Subject: [PATCH 2/3] Expose socket to real user home
  1 file changed, 17 insertions(+), 4 deletions(-)
 
 diff --git a/src/MEGASync/MegaApplication.cpp b/src/MEGASync/MegaApplication.cpp
-index 0e25c6130..0c642f9c2 100644
+index da58823c8..8fe68d759 100644
 --- a/src/MEGASync/MegaApplication.cpp
 +++ b/src/MEGASync/MegaApplication.cpp
-@@ -121,10 +121,23 @@ static constexpr int MAX_UPDATE_REBOOT_DELAY_MS = 10 * 60 * 1000;
+@@ -126,10 +126,23 @@ static constexpr int MAX_UPDATE_REBOOT_DELAY_MS = 10 * 60 * 1000;
  void MegaApplication::loadDataPath()
  {
  #ifdef Q_OS_LINUX

@@ -1,7 +1,7 @@
 name: lunacd-megasync
 title: MEGA Desktop App
-base: core22 # On core22 for qt5 support.
-version: '6.7.1.0'
+base: core24
+version: '7.0.0.3'
 license: Proprietary
 icon: gui/mega.png
 summary: Easy automated syncing between your computers and your MEGA Cloud Drive
@@ -51,7 +51,7 @@ parts:
     plugin: cmake
     source: https://github.com/curl/curl.git
     source-type: git
-    source-tag: curl-8_23_0
+    source-tag: curl-8_24_0
     source-depth: 1
     cmake-generator: Ninja
     cmake-parameters:
@@ -59,8 +59,10 @@ parts:
       - "--install-prefix /usr"
     build-packages:
       - libpsl-dev
+      - libzstd-dev
     stage-packages:
       - libpsl5
+      - libzstd1
     prime:
       - -usr/include
       - -usr/lib/*/cmake/*
@@ -86,10 +88,9 @@ parts:
 
     override-pull: |
       craftctl default
-      git am "${CRAFT_PROJECT_DIR}/patches/0001-Avoid-native-file-chooser.patch"
-      git am "${CRAFT_PROJECT_DIR}/patches/0002-Expose-socket-to-real-user-home.patch"
-      git am "${CRAFT_PROJECT_DIR}/patches/0003-Use-real-home-in-snap.patch"
-      cd src/MEGASync/mega && git am "${CRAFT_PROJECT_DIR}/patches/sdk/0001-Use-config.cmake-for-non-vcpkg-curl.patch"
+      GIT_COMMITTER_NAME="nobody" GIT_COMMITTER_EMAIL="nobody@example.com" git am \
+        "${CRAFT_PROJECT_DIR}/patches/0002-Expose-socket-to-real-user-home.patch" \
+        "${CRAFT_PROJECT_DIR}/patches/0003-Use-real-home-in-snap.patch"
 
     override-build: |
       craftctl default
@@ -114,19 +115,21 @@ parts:
       - libsodium-dev
       - libswresample-dev
       - libswscale-dev
+      - libsysprof-6-dev
       - libuv1-dev
+      - qt6-base-private-dev
 
     stage-packages:
-      - libavcodec58
-      - libavformat58
-      - libavutil56
+      - libavcodec60
+      - libavformat60
+      - libavutil58
       - libcrypto++8
       - libfreeimage3
       - libglib2.0-0
       - libmediainfo0v5
       - libsodium23
-      - libswresample3
-      - libswscale5
+      - libswresample4
+      - libswscale7
       - libuv1
       - libxcb1
       - libxcb-shape0
@@ -175,7 +178,7 @@ apps:
       - bin/graphics-core22-wrapper
     command: usr/bin/megasync
     extensions:
-      - kde-neon
+      - kde-neon-6
     plugs:
       - home
       - mega-store
