@@ -1,0 +1,26 @@
+name: Build and release snap
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  pack-snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Pack
+        id: pack
+        uses: canonical/craft-actions/snapcraft/pack@v1
+
+      - name: Publish to edge
+        if: github.ref == 'refs/heads/main'
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}
+          SNAPS: ${{ steps.pack.outputs.snaps }}
+        run: |
+          for snap in $SNAPS; do
+            snapcraft upload "$snap" --release=latest/edge
+          done
