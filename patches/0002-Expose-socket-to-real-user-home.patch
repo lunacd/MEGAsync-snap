@@ -1,4 +1,4 @@
-From a5298eb02a45f6d8e3dac52042c8551a1bfb71fe Mon Sep 17 00:00:00 2001
+From e1aff63490d8f1f65f49018db304bb2d1aa8987f Mon Sep 17 00:00:00 2001
 From: Haowen Liu <liu.haowen.andy@gmail.com>
 Date: Sat, 18 Jul 2026 12:01:39 -0400
 Subject: [PATCH 2/3] Expose socket to real user home
